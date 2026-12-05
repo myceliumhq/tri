@@ -50,9 +50,9 @@
     "prepublishOnly": "pnpm run build && pnpm run test"
   },
   "dependencies": {
-    "@myceliumhq/index": "^1.1.1",
+    "@myceliumhq/index": "^2.0.0",
     "@myceliumhq/mcp": "^0.1.0",
-    "@myceliumhq/semanticd": "^1.2.0",
+    "@myceliumhq/semanticd": "^2.0.0",
     "@myceliumhq/toolkit": "^0.1.0",
     "marked": "^18.2.0",
     "node-html-markdown": "^2.0.0",
