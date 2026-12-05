@@ -50,8 +50,8 @@ See `tri <command> --help` for flags on any command, or the bundled skill
 `tri search` is Trilium's own lexical/attribute query language by default. Optional semantic
 search is available as a separate sidecar, `tri-semanticd` -- this package's own binary, built on
 [`@myceliumhq/semanticd`](https://github.com/myceliumhq/semanticd) with this repo's Trilium
-adapter wired in directly. Run it alongside your Trilium instance and it syncs a local vector
-index:
+adapter wired in directly. Run it alongside your Trilium instance and it syncs a SQLite vector
+index by default:
 
 ```bash
 export TRILIUM_URL=https://trilium.example.com
@@ -60,6 +60,11 @@ export EMBEDDING_PROVIDER=local   # zero-API-key CPU model; or openai-compatible
 
 tri-semanticd   # or: npx -p @myceliumhq/tri tri-semanticd
 ```
+
+To use PostgreSQL instead, set `SEMANTICD_POSTGRES_URL` to a connection URL. PostgreSQL needs
+pgvector 0.5.0 or later and `CREATE EXTENSION vector`; use a dedicated database or schema for each
+index. Switching backends does not migrate an existing index: the sidecar rebuilds it by syncing
+from Trilium. For other settings, see the [semanticd configuration](https://github.com/myceliumhq/semanticd#config).
 
 Or as a container: `ghcr.io/myceliumhq/tri-semanticd:<version>` (built from `Dockerfile.semanticd`,
 published on every tagged release). Once it's running, point both the CLI and the standalone MCP
